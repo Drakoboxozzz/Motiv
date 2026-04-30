@@ -1,0 +1,86 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "User Profile",
+      "description": "Stores user preferences and basic info.",
+      "type": "object",
+      "properties": {
+        "displayName": { "type": "string" },
+        "voicePreference": { "type": "string", "enum": ["Zephyr", "Kore", "Fenrir", "Puck", "Charon"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["displayName", "voicePreference", "createdAt"]
+    },
+    "Struggle": {
+      "title": "Struggle",
+      "description": "A struggle or problem shared by the user.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "content": { "type": "string" },
+        "aiResponse": { "type": "string" },
+        "voicePersona": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "content", "aiResponse", "createdAt"]
+    },
+    "Goal": {
+      "title": "Goal",
+      "description": "A personal or academic goal.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "title": { "type": "string" },
+        "category": { "type": "string" },
+        "isCompleted": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "title", "category", "isCompleted", "createdAt"]
+    },
+    "JournalEntry": {
+      "title": "Journal Entry",
+      "description": "A progress log or reflection.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "content": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "content", "createdAt"]
+    },
+    "Affirmation": {
+      "title": "Affirmation",
+      "description": "A custom or generated affirmation.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "content": { "type": "string" },
+        "isCustom": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "content", "isCustom", "createdAt"]
+    }
+  },
+  "firestore": {
+    "users/{userId}": {
+      "schema": "UserProfile",
+      "description": "User profiles."
+    },
+    "struggles/{struggleId}": {
+      "schema": "Struggle",
+      "description": "Shared struggles and AI advice."
+    },
+    "goals/{goalId}": {
+      "schema": "Goal",
+      "description": "User goals."
+    },
+    "journal/{entryId}": {
+      "schema": "JournalEntry",
+      "description": "User journal entries."
+    },
+    "affirmations/{affirmationId}": {
+      "schema": "Affirmation",
+      "description": "User affirmations."
+    }
+  }
+}

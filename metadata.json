@@ -1,0 +1,13 @@
+{
+  "name": "Motiv",
+  "description": "A high-personality motivator app that provides AI-powered encouragement, goals tracking, and journaling with distinct vocal personas.",
+  "requestFramePermissions": [
+    "microphone"
+  ],
+  "majorCapabilities": [
+    "AI Motivation",
+    "Goal Tracking",
+    "Journaling",
+    "Text-to-Speech"
+  ]
+}
